@@ -1,0 +1,23 @@
+-- foreign key
+create table persons (id int,person_name varchar(22),location varchar(22),
+					 constraint p_key primary key (id));
+insert into persons values (1,'abc','chennai'),(2,'xyz','chennai');
+
+CREATE TABLE Orders (
+    id int NOT NULL,
+    OrderNumber int NOT NULL,on_I
+    PersonID int,
+    PRIMARY KEY (id),
+    CONSTRAINT FK_PersonOrder FOREIGN KEY (PersonID)
+    REFERENCES Persons(id)
+);
+select * from persons;
+select * from orders;
+insert into orders values (3,12345,3 );
+
+ALTER TABLE Orders
+ADD CONSTRAINT FK_PersonOrder
+FOREIGN KEY (PersonID) REFERENCES Persons(ID);
+
+ALTER TABLE Orders
+DROP FOREIGN KEY FK_PersonOrder;

@@ -1,0 +1,39 @@
+-- table creations
+create table employee_details (id int,employee_name varchar(100),location varchar(22));
+table view
+select * from employee_details;
+
+-- data insert
+insert into employee_details (id,employee_name,location) values (1,'arjun','chennai');
+
+select employee_name,location from employee_details;
+insert into employee_details values (2,'bharathi','chennai');
+insert into employee_details values (4,'nakul')
+insert into employee_details (location,id) values ('location',5)
+select * from employee_details where employee_name = 'arjun'
+
+-- update
+update employee_details set location = 'madurai' where employee_name = 'nakul'
+-- delete 
+delete from employee_details where id = 5
+
+-- order by 
+select * from employee_details order by id desc
+select * from employee_detail order by employee_name desc
+
+-- add new column
+
+ALTER TABLE employee_details ADD COLUMN salary int;
+
+-- delete column
+ALTER TABLE employee_details DROP COLUMN salary;
+
+-- alter column name
+ALTER TABLE employee_details RENAME COLUMN employee_name TO username;
+-- rename table name
+ALTER TABLE employee_details RENAME TO employee_detail;
+
+-- drop table
+drop table employee_detail
+
+truncate table employee_detail

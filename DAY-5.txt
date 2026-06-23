@@ -1,0 +1,56 @@
+-- day 5 inner_join 
+*********************
+create table empoyee_details (
+id int primary key,
+name varchar(255) not null,
+location varchar(255) not null
+)
+insert into empoyee_details values(1,'rahul','chennai'),(2,'arun','chennai'),(3,'ram','chennai');
+insert into empoyee_details values(4,'raj','chennai'),(5,'join','arni');
+create table order_details (
+id int ,
+employee_id int,
+price int not null,
+constraint emp_id foreign key(employee_id) references empoyee_details(id)
+)
+select *from order_details
+insert into order_details values(1,4,100),(2,3,200),(3,4,300),(4,2,150),(5,1,280);
+insert into order_details values(5,5,1000);
+select e.name,e.location,o.price from empoyee_details e inner join order_details o on e.id=o.employee_id;
+
+
+-- self join 
+**************************************
+create table empoyee_table (
+emp_id int,
+name varchar(255),
+manager_id int
+)
+drop table empoyee_table;
+insert into empoyee_table values(2,'siva',1),(4,'ram',2),(1,'arjun',3),(4,'priya',4);
+select e.name,m.name from empoyee_table e,empoyee_table m where e.emp_id = m.manager_id;
+
+
+
+
+
+-- self join 
+create table empoyee_table (
+emp_id int,
+name varchar(255),
+manager_id int
+)
+drop table empoyee_table;
+insert into empoyee_table values(2,'siva',1),(4,'ram',2),(1,'arjun',3),(4,'priya',4);
+select e.name,m.name from empoyee_table e,empoyee_table m where e.emp_id = m.manager_id;
+
+-- group by 
+create table order_detailss(
+id int primary key,
+location varchar(288) not null,
+order_price int not null
+)
+
+insert into order_detailss values(1,'chennai',2000),(2,'madurai',2200),(3,'arni',15000),(4,'chennai',2000),(5,'selem',1300),(6,'nagai',4086),(7,'madurai',1500);
+select *from order_detailss
+select location,sum(order_price)as order_price from order_detailss group by location order by order_price asc;

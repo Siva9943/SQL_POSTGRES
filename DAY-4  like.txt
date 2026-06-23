@@ -1,0 +1,25 @@
+-- like
+
+SELECT column1, column2, ...FROM table_name WHERE columnN LIKE pattern;
+
+SELECT * FROM userprofile WHERE firstname LIKE 'j%'; -- starting 
+SELECT * FROM userprofile WHERE firstname LIKE '%n'; -- ending
+SELECT * FROM userprofile WHERE firstname LIKE '%a%'; -- anywhere
+SELECT * FROM userprofile WHERE firstname LIKE '_a%'; -- second character should be a
+SELECT * FROM userprofile WHERE firstname LIKE 'J___%'; -- starts with j and atleast three character
+SELECT * FROM userprofile WHERE firstname LIKE 'J%k'; -- starts with j and end with k
+SELECT * FROM userprofile WHERE firstname not LIKE 'J%'; 
+update userprofile set firstname = 'Joe' where auid = 10
+SELECT * FROM userprofile WHERE apid BETWEEN 1 AND 3 AND firstname not IN ('Tom', 'Bill');
+select * from userprofile where firstname in ('Jack','Tom','Bill')
+
+
+-- subquery
+-- use ajith;
+create table join1 (id int,name varchar(22),amount int) ;
+insert into join1 values (1,'maddy',10000),(2,'arjun',20000),
+(3,'guru',30000),(4,'dheena',40000),(5,'bharathi',50000);
+select * from join1;
+select name,max(amount) from join1;
+select name from join1 where amount in (select min(amount) from join1);
+select sum(amount )from join1

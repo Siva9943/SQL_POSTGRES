@@ -1,0 +1,59 @@
+import psycopg2
+
+# Connect to PostgreSQL
+conn = psycopg2.connect(
+    dbname="your_database",
+    user="your_username",
+    password="your_password",
+    host="localhost",
+    port="5432"
+)
+
+# Create a cursor object
+cur = conn.cursor()
+
+# Execute a query
+cur.execute("SELECT version();")
+
+# Fetch and print the result
+db_version = cur.fetchone()
+print("PostgreSQL version:", db_version)
+
+# Close connection
+cur.close()
+conn.close()
+
+
+
+
+cur.execute("""
+    CREATE TABLE users (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(100),
+        age INT
+    );
+""")
+conn.commit()
+
+
+
+
+// insert 
+cur.execute("INSERT INTO users (name, age) VALUES (%s, %s)", ("Alice", 25))
+conn.commit()
+
+// retrieve
+cur.execute("SELECT * FROM users;")
+rows = cur.fetchall()
+for row in rows:
+    print(row)
+
+//update
+
+cur.execute("UPDATE users SET age = %s WHERE name = %s", (26, "Alice"))
+conn.commit()
+
+//delete
+cur.execute("DELETE FROM users WHERE name = %s", ("Alice",))
+conn.commit()
+

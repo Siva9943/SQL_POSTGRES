@@ -1,0 +1,68 @@
+create table customer_table (id int primary key,customer_name varchar(22));
+create table products_table (id int primary key,product_name varchar(22),product_price int);
+-- drop table customer_table;
+-- drop table products_table;
+create table order_table(id int,product_id int,customer_id int,quantity int,
+						foreign key (product_id) references products_table(id),
+						foreign key (customer_id) references customer_table(id)); 
+-- datas
+insert into customer_table values (7,'muthu'),
+(2,'arun'),(3,'bharathi'),(4,'kayal'),(5,'rahul');
+insert into products_table values (6,'Lunch Box',100),(2,'Laptops',50000),(3,'Chairs',1000),
+(4,'Tables',500),(5,'Television',12000);
+insert into order_table values (8,2,7,2),(2,2,1,1),(3,3,1,5),(4,1,2,6),(5,4,3,7),
+(6,5,4,2),(7,2,5,10);
+
+select * from customer_table order by id desc
+select * from products_table order by id desc
+select * from order_table order by id desc
+
+select o.id,c.customer_name,p.product_name,p.product_price,o.quantity from customer_table c
+inner join 
+order_table o on o.customer_id = c.id 
+inner join 
+products_table p on p.id = o.product_id
+-- right join
+select c.id,c.customer_name,o.id as order_id from  order_table o
+right join  customer_table c on
+o.customer_id = c.id
+-- left 
+select c.id,c.customer_name,o.id as order_id from  order_table o
+left join  customer_table c on
+o.customer_id = c.id
+
+
+-- union 
+-- CREATE TABLE  users (
+--    auid int(10)  NOT NULL,
+--    username varchar(100) NOT NULL,
+--    password varchar(150) NOT NULL,
+--    createdate datetime NOT NULL,
+--    isActive tinyint(1) NOT NULL
+-- );
+-- select * from users;
+
+-- CREATE TABLE userprofile (
+--   auid int(10)  NOT NULL,
+--   apid int(10)  NOT NULL,
+--   firstname varchar(50) NOT NULL,
+--   lastname varchar(50) NOT NULL,
+--   email varchar(100) NOT NULL,
+--   phone varchar(45) NOT NULL
+-- );
+
+-- Insert into users(auid, username,password, createdate, isActive)values(1,'admin','pswrd123', curdate(), 1);
+-- Insert into userprofile(apid, auid, firstname, lastname, email, phone)values(1,1,'Jack', 'Wolf', 'bettestroom@gmail.com','600075764216');
+-- Insert into users(auid,username,password, createdate, isActive)values(2, 'admin1','pass506', curdate(), 1);
+-- Insert into userprofile(apid, auid, firstname, lastname, email, phone)values(2, 3, 'Tom', 'Collins', 'tnkc@outlook.com','878511311054');
+-- Insert into users(auid, username,password, createdate, isActive)values(4,'fox12','45@jgo0', curdate(), 1);
+-- Insert into userprofile(apid, auid, firstname, lastname, email, phone)values(4,5,'Bill', 'Fonskin', 'bill_1290@gmail.com','450985764216');
+-- Insert into users(auid,username,password, createdate, isActive)values(6, 'lexus1267','98hnfRT6', curdate(), 1);
+-- Insert into userprofile (apid, auid, firstname, lastname, email, phone) values (7, 7, 'Ivan', 'Levchenko', 'ivan_new@outlook.com','878511311054');
+
+
+select * from users right join userprofile on users.auid = 
+userprofile.auid 
+union 
+select * from users left join userprofile on users.auid = 
+userprofile.auid;

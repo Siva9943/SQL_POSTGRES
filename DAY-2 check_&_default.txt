@@ -1,0 +1,58 @@
+-- check--
+
+CREATE TABLE Persons3 (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    constraint check_age CHECK (Age>=18)
+);
+insert into persons3 values (1,'xyz','abc',21);
+
+ALTER TABLE Persons
+ADD CONSTRAINT CHK_PersonAge 
+CHECK (Age>=18 AND City='Sandnes');
+
+ALTER TABLE Persons DROP CHECK CHK_PersonAge;
+
+-- default
+
+CREATE TABLE Persons11 (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    City varchar(255) DEFAULT 'Sandnes'
+);
+
+
+insert into persons11 (id,lastname,firstname,age)
+values (1,'xyz','abc',15)
+select * from persons11;
+ALTER TABLE Persons ALTER City SET DEFAULT 'Sandnes';
+
+ALTER TABLE Persons ALTER City DROP DEFAULT;
+
+
+create table employee_details (id int primary key,
+employee_name varchar(22),role varchar(22));
+
+insert into employee_details values (1,'arjun','developer'),
+(2,'bharathi','developer'),(3,'arun','developer'),
+(4,'rahul','analyst'),(5,'maran','Analyst'),
+(6,'vetri','system engineer'),(7,'rahu','tester');
+
+select * from employee_details;
+-- distinct
+select role from employee_details;
+select distinct (role) from employee_details;
+select count(*) from employee_details;
+select * from employee_details where role = 'developer';
+select * from employee_details where role = 'developer' and 
+employee_name = 'arun';
+select * from employee_details where role = 'developer' or
+employee_name = 'rahul';
+select * from employee_details where not role = 'developer'
+select * from employee_details where role = 'analyst';
+select * from employee_details where id between 4 and 12;
+select * from employee_details order by role desc
